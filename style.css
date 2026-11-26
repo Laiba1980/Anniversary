@@ -1,0 +1,60 @@
+:root{--bg1:#7a1b36;--bg2:#2d0a16;--ink:#fbe9d0;--card:#fff6e6;--acc:#e9c46a;--env:#e8c98f;--env2:#c9a45c;--dk:#3a0c1a;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,'Times New Roman',serif;text-align:center;overflow:hidden}
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 18px env(safe-area-inset-bottom,0px);opacity:0;pointer-events:none;transition:opacity 1s,transform 1s;transform:scale(1.06)}
+.pg.on{opacity:1;pointer-events:auto;transform:none}
+h1{font-size:1.6rem;margin:0 0 6px;color:var(--acc);font-weight:normal;letter-spacing:1px}
+.hint{opacity:.8;margin:0 0 36px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* ENVELOPE */
+.env{position:relative;width:min(300px,80vw);aspect-ratio:3/2;cursor:pointer;perspective:800px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env .back{position:absolute;inset:0;background:var(--env2);border-radius:8px;box-shadow:0 14px 34px #0007}
+.env .paper{position:absolute;left:8%;right:8%;top:8%;height:80%;background:var(--card);border-radius:6px;transition:transform .8s .5s;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.env .pocket{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.env .heart{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:2rem;z-index:4;transition:opacity .3s}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .paper{transform:translateY(-55%)}
+.env.open .heart{opacity:0}
+
+/* PHOTO PAGES */
+.pg.ph{padding:0;justify-content:flex-end;overflow:hidden;background:#000}
+.ph .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.18)}
+.ph.on .im{animation:kb 10s ease-out forwards}
+.ph:nth-child(even).on .im{animation-name:kb2}
+@keyframes kb{from{transform:scale(1.18) translate(2%,2%)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes kb2{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-2%,-1%)}}
+.ph .sh{position:absolute;inset:0;background:linear-gradient(to top,#1a0509ee 0%,#1a050999 28%,transparent 55%)}
+.ph .tx{position:relative;padding:0 26px calc(112px + env(safe-area-inset-bottom,0px));max-width:420px}
+
+/* QUOTE ANIMATION */
+.q{font-size:1.35rem;line-height:1.55;font-style:italic;text-shadow:0 2px 12px #000}
+.w{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(5px);margin-right:.28em}
+.on .w{animation:wi .9s forwards}
+@keyframes wi{to{opacity:1;transform:none;filter:none}}
+.cap{display:block;margin-top:10px;color:var(--acc);font-size:.85rem;letter-spacing:3px;opacity:0}
+.on .cap{animation:ci 1s 2s forwards}
+@keyframes ci{to{opacity:1}}
+
+/* BUTTON */
+.ph .nx{position:absolute;left:50%;bottom:calc(46px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);opacity:0}
+.ph.on .nx{animation:ci 1s 2.4s forwards}
+.nx{border:0;background:var(--acc);color:var(--dk);padding:11px 28px;border-radius:26px;font:inherit;cursor:pointer;box-shadow:0 6px 18px #0006;white-space:nowrap}
+
+/* LAST PAGE */
+.end .im{filter:brightness(.45) blur(1px)}
+.end .tx{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px));text-align:center}
+.end h2{color:var(--acc);font-size:2.1rem;margin:0 0 12px;font-weight:normal}
+.end p{line-height:1.8;margin:0 0 14px}
+.end .nx{position:static;transform:none;opacity:1;margin-top:8px}
+
+/* DOTS + HEARTS */
+.dots{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:7px;z-index:5}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc);opacity:.35;transition:.4s}
+.dots i.a{opacity:1;transform:scale(1.5)}
+.fl{position:fixed;bottom:-40px;font-size:1.3rem;animation:up linear forwards;pointer-events:none;z-index:20}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
