@@ -1,3 +1,6 @@
+var music=new Audio('song.mp4');
+music.loop=true;
+music.volume=0.6;
 // ✏️ Yahan photos, quotes aur naam badlein
 var IMGS=["images/1.jpg","images/2.jpg","images/3.jpg","images/4.jpg","images/5.jpg","images/6.jpg","images/7.jpg"];
 var CFG={
@@ -70,6 +73,8 @@ function go(n){
 document.getElementById('env').onclick=function(){
   if(this.classList.contains('open')) return;
   this.classList.add('open');
+  music.play();
+mb.style.display='block';
   sparks(16,['❤️','✨','💖']);
   setTimeout(function(){go(1)},1700);
 };
@@ -92,3 +97,10 @@ document.addEventListener('touchend',function(e){
   var d=e.changedTouches[0].clientX-sx;
   if(cur>0 && Math.abs(d)>70) go(d<0?cur+1:cur-1);
 },{passive:true});
+var mb=document.createElement('button');
+mb.id='mute';mb.textContent='🔊';mb.style.display='none';
+document.body.appendChild(mb);
+mb.onclick=function(){
+  music.muted=!music.muted;
+  mb.textContent=music.muted?'🔇':'🔊';
+};

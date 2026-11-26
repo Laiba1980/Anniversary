@@ -58,3 +58,4 @@ h1{font-size:1.6rem;margin:0 0 6px;color:var(--acc);font-weight:normal;letter-sp
 .dots i.a{opacity:1;transform:scale(1.5)}
 .fl{position:fixed;bottom:-40px;font-size:1.3rem;animation:up linear forwards;pointer-events:none;z-index:20}
 @keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+#mute{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:30;border:0;background:#0006;color:#fff;font-size:1.2rem;width:42px;height:42px;border-radius:50%;cursor:pointer}
